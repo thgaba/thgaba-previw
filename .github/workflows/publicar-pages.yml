@@ -1,0 +1,33 @@
+name: Publicar previa do portfolio
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Montar e conferir o HTML
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          for number in $(seq -w 1 10); do
+            cat "portfolio-parte-${number}.bin"
+          done > _site/index.html
+          echo "d8e828ae53dacbeea8789c61475ef0b0ab646ec82a0eef42310926dbd2e30aab  _site/index.html" | sha256sum -c -
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: publicacao
