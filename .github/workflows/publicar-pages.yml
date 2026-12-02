@@ -25,6 +25,29 @@ jobs:
             cat "portfolio-parte-${number}.bin"
           done > _site/index.html
           echo "d8e828ae53dacbeea8789c61475ef0b0ab646ec82a0eef42310926dbd2e30aab  _site/index.html" | sha256sum -c -
+      - name: Conectar a previa ao Supabase
+        env:
+          THG_SUPABASE_URL: https://risiqicnfrgvrgbyrawd.supabase.co
+          THG_SUPABASE_PUBLIC_KEY: sb_publishable_cl9rrlXAVyZcqWx9qvP1fQ_5QwPqS-L
+        run: |
+          python3 - <<'PYCODE'
+          import html
+          import os
+          from pathlib import Path
+
+          output = Path("_site/index.html")
+          page = output.read_bytes()
+          for attr, env_name in (
+              ("thg-supabase-url", "THG_SUPABASE_URL"),
+              ("thg-supabase-key", "THG_SUPABASE_PUBLIC_KEY"),
+          ):
+              empty = f'name="{attr}" content=""'.encode()
+              value = html.escape(os.environ[env_name], quote=True)
+              if page.count(empty) != 1:
+                  raise SystemExit(f"Configuracao ausente ou duplicada: {attr}")
+              page = page.replace(empty, f'name="{attr}" content="{value}"'.encode(), 1)
+          output.write_bytes(page)
+          PYCODE
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
