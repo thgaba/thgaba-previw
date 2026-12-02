@@ -49,6 +49,8 @@ jobs:
           output.write_bytes(page)
           PYCODE
       - uses: actions/configure-pages@v5
+      - name: Adicionar botão de buscar capa
+        run: python3 atualizar-capas.py _site/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
