@@ -1,0 +1,58 @@
+# Design social do thGaba
+
+## Tokens
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| Fundo | `#0D1120` | Campos, chamadas e superfície mais baixa |
+| Card | `#151B2D` | Modais, cards e painéis |
+| Elevado | `#202842` | Menus, seleção e hover |
+| Acento | `#B5A4FF` | Botão principal, aba ativa e seleção |
+| Texto sobre o acento | `#1C123F` | Rótulo de botão preenchido |
+| Foco | `#87DFFF` | Contorno de teclado e links |
+| Texto principal | `#F1F3FF` | Títulos, rótulos e conteúdo |
+| Texto secundário | `#B0BBD6` | Metadados e ajuda |
+| Texto desabilitado | `#8995B1` | Campos inativos e placeholders |
+| Borda | `#35415F` | Campos e divisores |
+| Status | `#62DAA5` online, `#FFD180` ausente, `#FF94A5` ao vivo, `#A1AAC2` offline | Presença e rótulos |
+| Espaçamento | 4, 8, 12, 16, 24 e 32 px | Ritmo de controles e painéis |
+| Raios | 8 px em controles, 12 px em cards, 999 px em indicadores e avatares | Acabamento |
+| Sombra | `0 16px 48px #05081594` | Modais e menus elevados |
+| Fonte social | Instrument Sans com fallback do sistema | Ajuda em 12–13 px |
+| Movimento | 180 ms, com preferência de movimento reduzido | Abertura, hover e seleção |
+| Layout | Modais de até 480 px, editor lateral mais largo, painéis de baixo para cima no celular | Adaptabilidade |
+
+## Componentes
+
+| Componente | Aplicação |
+| --- | --- |
+| Button | Primário preenchido, secundário com contorno, ghost e ícone com nome acessível |
+| Input e Toggle | Campos e seleção nativos estilizados, áreas de upload e switches de privacidade |
+| Tabs e Segmented | Abas sublinhadas e filtros compactos com seleção identificável |
+| Modal e Sheet | Diálogos nativos com fechamento no canto superior direito |
+| Dropdown e Menu | Ações contextuais de conta, perfil, grupo e clipe |
+| Card, Avatar e Badge | Grades de clipes, linhas de pessoas, conquistas e participantes da chamada |
+| EmptyState | Busca vazia, lista de amigos e início do painel de grupos |
+| Toast | Retorno temporário ao salvar o perfil ou copiar o link |
+
+## Mudanças
+
+- A barra superior dá destaque ao avatar e às notificações. Cargos, publicação de arte e saída ficam no menu da conta.
+- O perfil ganhou banner 4:1 e identidade abaixo do avatar. A aba Portfólio abre o álbum do site. A aba Clipes mostra o clipe já publicado naquele perfil.
+- O editor divide perfil, aparência, privacidade e redes. O botão **Salvar** salva o cadastro. Os controles de publicação de banner e clipe continuam com as confirmações e o processamento originais.
+- Pessoas ganhou busca ao digitar. Amigos ganhou filtros compactos e esconde contagens zeradas. Badges e convites foram reorganizados em linhas.
+- Na chamada, o avatar local acompanha o estado do microfone. Sua tela aparece em uma prévia muda. A legenda informa quando a captura inclui áudio. As telas recebidas conservam os controles de volume e silêncio.
+- A grade de clipes usa três, duas ou uma coluna. Excluir e atualizar capa ficam no menu do card. O Álbum mantém a grade e usa filtro em ícone.
+
+## Publicar na prévia do GitHub Pages
+
+1. Envie **social-thgaba.zip** à raiz de `thgaba/thgaba-previw`, com esse nome e sem descompactar.
+2. Em `.github/workflows/publicar-pages.yml`, na etapa **Montar interface de grupos**, ajuste a linha de extração para manter a mesma indentação e usar o novo pacote.
+
+   ```bash
+   unzip -q social-thgaba.zip -d .thg-grupos
+   ```
+
+3. Depois do commit, execute **Publicar previa do portfolio** em **Actions**. O pacote usa o mesmo `montar.py`, a mesma verificação do grupo solo e a etapa atual de atualização de capas.
+
+A montagem da base compatível e a etapa de recuperação de capas passaram localmente. Os eventos de chamada foram simulados, incluindo inicialização, indicador de fala, prévia muda e limpeza ao parar. A revisão visual no navegador e a transmissão entre dois usuários ficam para a prévia publicada.
