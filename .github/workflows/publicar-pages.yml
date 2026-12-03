@@ -56,6 +56,9 @@ jobs:
           python3 .thg-grupos/montar.py _site/index.html _site-grupos
           mv _site/index.html .thg-grupos/base.html
           mv _site-grupos/* _site/
+                    grep -Fq 'friends.length > 9 || (inviting' _site/grupos.js
+          mv _site/grupos.js "_site/grupos-${GITHUB_SHA}.js"
+          sed -i "s|src=\"./grupos.js\"|src=\"./grupos-${GITHUB_SHA}.js\"|" _site/index.html
       - name: Adicionar botão de buscar capa
         run: python3 atualizar-capas.py _site/index.html
       - uses: actions/upload-pages-artifact@v4
