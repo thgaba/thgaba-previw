@@ -52,7 +52,7 @@ jobs:
       - name: Montar interface de grupos
         run: |
           set -euo pipefail
-          unzip -q thgaba-grupos-24h.zip -d .thg-grupos
+          unzip -q thgaba-clips-e-perfil.zip -d .thg-grupos
           python3 .thg-grupos/montar.py _site/index.html _site-grupos
           mv _site/index.html .thg-grupos/base.html
           mv _site-grupos/* _site/
