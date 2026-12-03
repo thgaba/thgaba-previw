@@ -1,0 +1,33 @@
+name: Processar banners e clipes de perfil
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3-58/5 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: thg-profile-media
+  cancel-in-progress: false
+jobs:
+  processar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Preparar FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Processar a fila privada
+        env:
+          THG_MEDIA_URL: https://risiqicnfrgvrgbyrawd.supabase.co
+          THG_MEDIA_SERVICE_ROLE: ${{ secrets.THG_MEDIA_SERVICE_ROLE }}
+        run: |
+          test -n "$THG_MEDIA_SERVICE_ROLE" || { echo 'Cadastre o segredo THG_MEDIA_SERVICE_ROLE em Actions.' >&2; exit 1; }
+          unzip -p thgaba-clips-e-perfil.zip backend/profile-media/worker.py > "$RUNNER_TEMP/thg-media-worker.py"
+          python3 "$RUNNER_TEMP/thg-media-worker.py"
